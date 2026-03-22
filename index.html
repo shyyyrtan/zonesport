@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZONE — Спортивний магазин</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  background: var(--black);
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 55% at 65% 50%, rgba(232,255,0,.07) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(255,43,43,.07) 0%, transparent 55%);
+}
+.hero-lines {
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(
+    -48deg, transparent, transparent 58px,
+    rgba(255,255,255,.012) 58px, rgba(255,255,255,.012) 59px
+  );
+}
+.hero-content { text-align: center; z-index: 2; padding: 0 20px; }
+.hero-label {
+  display: inline-block;
+  background: var(--red); color: #fff;
+  font-size: .68rem; letter-spacing: 4px; text-transform: uppercase;
+  padding: 6px 16px; margin-bottom: 26px; font-weight: 600;
+}
+.hero h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900; font-style: italic;
+  font-size: clamp(5rem, 16vw, 15rem);
+  line-height: .82; text-transform: uppercase; letter-spacing: -2px;
+}
+.hero h1 .out {
+  -webkit-text-stroke: 2px var(--white); color: transparent;
+}
+.hero h1 .acc { color: var(--neon); }
+.hero-sub {
+  margin-top: 32px; font-size: 1rem;
+  color: var(--muted); letter-spacing: 3px; text-transform: uppercase;
+}
+.hero-cta { margin-top: 36px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+.hero-scroll {
+  position: absolute; bottom: 38px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: var(--muted); font-size: .68rem; letter-spacing: 3px; text-transform: uppercase;
+}
+.scroll-line {
+  width: 1px; height: 48px;
+  background: linear-gradient(to bottom, var(--neon), transparent);
+  animation: sp 1.6s infinite;
+}
+@keyframes sp { 0%,100%{opacity:.3}50%{opacity:1} }
+
+/* ── SPORTS GRID ── */
+.sports { padding: 90px 48px; }
+.sports-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto auto;
+  gap: 3px;
+  margin-top: 40px;
+}
+.sport-card {
+  position: relative; overflow: hidden;
+  height: 260px; background: var(--gray);
+  text-decoration: none; display: block;
+}
+.sport-card:nth-child(1) { grid-column: span 2; height: 340px; }
+.sport-card:nth-child(2) { height: 340px; }
+
+.sport-emoji {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 7rem; transition: transform .4s ease;
+  filter: drop-shadow(0 0 30px rgba(0,0,0,.5));
+}
+.sport-card:hover .sport-emoji { transform: scale(1.12); }
+.sport-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(8,8,8,.92) 0%, transparent 55%);
+  transition: background .3s;
+}
+.sport-card:hover .sport-overlay {
+  background: linear-gradient(to top, rgba(8,8,8,.97) 0%, rgba(232,255,0,.04) 100%);
+}
+.sport-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 22px; }
+.sport-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900; font-size: 1.75rem;
+  text-transform: uppercase; letter-spacing: 2px;
+  color: var(--white); transition: color .2s;
+}
+.sport-card:hover .sport-name { color: var(--neon); }
+.sport-count { font-size: .72rem; color: var(--muted); letter-spacing: 2px; margin-top: 4px; }
+.sport-arrow {
+  position: absolute; top: 16px; right: 16px;
+  width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.15);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--neon); opacity: 0;
+  transform: translate(-8px,8px); transition: all .3s;
+}
+.sport-card:hover .sport-arrow { opacity: 1; transform: translate(0,0); }
+
+/* ── FEATURED ── */
+.featured { padding: 80px 48px; background: var(--gray); }
+.featured-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 3px; margin-top: 40px;
+}
+.feat-card {
+  background: var(--black); position: relative; overflow: hidden;
+  transition: transform .3s;
+}
+.feat-card:hover { transform: translateY(-5px); }
+.feat-img {
+  height: 240px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 5.5rem;
+  background: #ffffff;
+}
+.feat-badge {
+  position: absolute; top: 12px; left: 12px;
+  font-size: .62rem; font-weight: 700; letter-spacing: 2px;
+  padding: 4px 10px; text-transform: uppercase;
+}
+.feat-badge.sale { background: var(--red); color: #fff; }
+.feat-badge.new  { background: var(--neon); color: var(--black); }
+.feat-body { padding: 20px; }
+.feat-sport { font-size: .65rem; color: var(--neon); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 6px; }
+.feat-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 1px;
+}
+.feat-price {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900; font-size: 1.4rem; margin-top: 8px;
+}
+.feat-price .old { font-size:.85rem; color:var(--muted); text-decoration:line-through; margin-left:8px; font-weight:400; }
+.feat-actions { display: flex; gap: 8px; margin-top: 14px; }
+.btn-add {
+  flex: 1; background: var(--neon); color: var(--black); border: none;
+  padding: 11px; cursor: pointer;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  font-size: .85rem; letter-spacing: 2px; text-transform: uppercase;
+  transition: background .2s;
+}
+.btn-add:hover { background: var(--white); }
+.btn-wish {
+  width: 42px; background: var(--gray2); border: none;
+  color: var(--muted); cursor: pointer; font-size: .95rem; transition: all .2s;
+}
+.btn-wish:hover { background: var(--red); color: #fff; }
+
+/* ── BANNER ── */
+.banner {
+  margin: 3px 0;
+  background: var(--neon); color: var(--black);
+  padding: 60px 48px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 30px; flex-wrap: wrap;
+}
+.banner h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900; font-style: italic;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  text-transform: uppercase; letter-spacing: 2px; line-height: .9;
+}
+.banner-btn {
+  background: var(--black); color: var(--neon); border: none;
+  padding: 16px 40px; cursor: pointer;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+  font-size: 1rem; letter-spacing: 3px; text-transform: uppercase;
+  text-decoration: none; display: inline-block;
+  transition: background .2s, color .2s;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+.banner-btn:hover { background: #111; }
+
+/* ── STATS ── */
+.stats { padding: 80px 48px; display: grid; grid-template-columns: repeat(4,1fr); gap: 3px; }
+.stat { background: var(--gray); padding: 36px; text-align: center; }
+.stat-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900; font-size: 3.5rem; color: var(--neon);
+  line-height: 1;
+}
+.stat-label { font-size: .72rem; color: var(--muted); letter-spacing: 3px; text-transform: uppercase; margin-top: 8px; }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(30px);
+  background: var(--gray2); color: var(--white); padding: 12px 28px;
+  font-size: .85rem; letter-spacing: 1px; z-index: 9000;
+  border-left: 3px solid var(--neon);
+  opacity: 0; transition: all .3s; white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 900px) {
+  .sports { padding: 60px 20px; }
+  .sports-grid { grid-template-columns: 1fr 1fr; }
+  .sport-card:nth-child(1) { grid-column: span 2; }
+  .featured { padding: 60px 20px; }
+  .featured-grid { grid-template-columns: 1fr; }
+  .stats { padding: 40px 20px; grid-template-columns: 1fr 1fr; }
+  .banner { padding: 40px 20px; }
+}
+</style>
+</head>
+<body>
+
+
+
+<nav>
+  <a href="index.html" class="logo">ZO<span>N</span>E</a>
+  <div class="nav-links">
+    <a href="index.html" class="active">Головна</a>
+    <a href="catalog.html">Каталог</a>
+    <a href="cart.html">Кошик</a>
+  </div>
+  <a href="cart.html" class="nav-cart">
+    🛒 Кошик <span class="badge cart-badge">0</span>
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div class="hero-label fade-up">⚡ Новий сезон 2025</div>
+    <h1 class="fade-up fade-up-1">
+      <span class="out">PUSH</span><br>
+      YOUR<br>
+      <span class="acc">LIMIT</span>
+    </h1>
+    <p class="hero-sub fade-up fade-up-2">Від футболу до сноуборду — все для справжніх</p>
+    <div class="hero-cta fade-up fade-up-3">
+      <a href="catalog.html" class="btn-primary">Перейти до каталогу →</a>
+      <a href="#sports" class="btn-outline">Всі категорії</a>
+    </div>
+  </div>
+  <div class="hero-scroll fade-up fade-up-4">
+    <div class="scroll-line"></div>
+    SCROLL
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span>⚽ Футбол</span><span>🥊 MMA</span><span>🏂 Сноуборд</span><span>🏋️ Фітнес</span>
+    <span>🎾 Теніс</span><span>🏊 Плавання</span><span>🚴 Велоспорт</span><span>🏃 Біг</span>
+    <span>⚽ Футбол</span><span>🥊 MMA</span><span>🏂 Сноуборд</span><span>🏋️ Фітнес</span>
+    <span>🎾 Теніс</span><span>🏊 Плавання</span><span>🚴 Велоспорт</span><span>🏃 Біг</span>
+  </div>
+</div>
+
+<!-- SPORTS -->
+<section class="sports" id="sports">
+  <div>
+    <div class="section-tag">01 — Категорії</div>
+    <h2 class="section-title">Обери свій спорт</h2>
+  </div>
+  <div class="sports-grid">
+    <a href="catalog.html?cat=Футбол" class="sport-card">
+      <div class="sport-emoji">⚽</div>
+      <div class="sport-overlay"></div>
+      <div class="sport-arrow">↗</div>
+      <div class="sport-info">
+        <div class="sport-name">Футбол</div>
+        <div class="sport-count">4 товари</div>
+      </div>
+    </a>
+    <a href="catalog.html?cat=MMA" class="sport-card">
+      <div class="sport-emoji">🥊</div>
+      <div class="sport-overlay"></div>
+      <div class="sport-arrow">↗</div>
+      <div class="sport-info">
+        <div class="sport-name">MMA / Бокс</div>
+        <div class="sport-count">4 товари</div>
+      </div>
+    </a>
+    <a href="catalog.html?cat=Сноуборд" class="sport-card">
+      <div class="sport-emoji">🏂</div>
+      <div class="sport-overlay"></div>
+      <div class="sport-arrow">↗</div>
+      <div class="sport-info">
+        <div class="sport-name">Сноуборд</div>
+        <div class="sport-count">3 товари</div>
+      </div>
+    </a>
+    <a href="catalog.html?cat=Фітнес" class="sport-card">
+      <div class="sport-emoji">🏋️</div>
+      <div class="sport-overlay"></div>
+      <div class="sport-arrow">↗</div>
+      <div class="sport-info">
+        <div class="sport-name">Фітнес</div>
+        <div class="sport-count">4 товари</div>
+      </div>
+    </a>
+    <a href="catalog.html?cat=Теніс" class="sport-card">
+      <div class="sport-emoji">🎾</div>
+      <div class="sport-overlay"></div>
+      <div class="sport-arrow">↗</div>
+      <div class="sport-info">
+        <div class="sport-name">Теніс</div>
+        <div class="sport-count">2 товари</div>
+      </div>
+    </a>
+    <a href="catalog.html?cat=Плавання" class="sport-card">
+      <div class="sport-emoji">🏊</div>
+      <div class="sport-overlay"></div>
+      <div class="sport-arrow">↗</div>
+      <div class="sport-info">
+        <div class="sport-name">Плавання</div>
+        <div class="sport-count">2 товари</div>
+      </div>
+    </a>
+    <a href="catalog.html?cat=Біг" class="sport-card">
+      <div class="sport-emoji">🏃</div>
+      <div class="sport-overlay"></div>
+      <div class="sport-arrow">↗</div>
+      <div class="sport-info">
+        <div class="sport-name">Біг</div>
+        <div class="sport-count">2 товари</div>
+      </div>
+    </a>
+    <a href="catalog.html" class="sport-card">
+      <div class="sport-emoji">🏆</div>
+      <div class="sport-overlay"></div>
+      <div class="sport-arrow">↗</div>
+      <div class="sport-info">
+        <div class="sport-name">Всі товари</div>
+        <div class="sport-count">21 товар</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- FEATURED -->
+<section class="featured">
+  <div>
+    <div class="section-tag">02 — Топ товари</div>
+    <h2 class="section-title">Хіти продажів</h2>
+  </div>
+  <div class="featured-grid" id="featuredGrid"></div>
+</section>
+
+<!-- BANNER -->
+<div class="banner">
+  <h2>Знижки до<br>-30%<br>на зимові товари</h2>
+  <a href="catalog.html" class="banner-btn">Переглянути акції →</a>
+</div>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stat">
+    <div class="stat-num">21+</div>
+    <div class="stat-label">Товарів</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">8</div>
+    <div class="stat-label">Видів спорту</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">2+</div>
+    <div class="stat-label">Роки роботи</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">500+</div>
+    <div class="stat-label">Клієнтів</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">ZO<span>N</span>E</a>
+      <p>Ваш спортивний магазин з найкращим обладнанням. Доставка по всій Україні через Нову Пошту.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Навігація</h4>
+      <a href="index.html">Головна</a>
+      <a href="catalog.html">Каталог</a>
+      <a href="cart.html">Кошик</a>
+    </div>
+    <div class="footer-col">
+      <h4>Категорії</h4>
+      <a href="catalog.html?cat=Футбол">Футбол</a>
+      <a href="catalog.html?cat=MMA">MMA / Бокс</a>
+      <a href="catalog.html?cat=Сноуборд">Сноуборд</a>
+      <a href="catalog.html?cat=Фітнес">Фітнес</a>
+    </div>
+    <div class="footer-col">
+      <h4>Контакти</h4>
+      <a href="tel:+380990000000">📞 +38 (099) 000-00-00</a>
+      <a href="mailto:zone@shop.ua">✉️ zone@shop.ua</a>
+      <a href="#">📍 Україна</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 ZONE Sport. Всі права захищені.</p>
+    <p>Розроблено з ❤️ в Україні</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+const featured = PRODUCTS.filter(p => p.badge).slice(0, 6);
+document.getElementById('featuredGrid').innerHTML = featured.map(p => productCardHTML(p)).join('');
+</script>
+</body>
+</html>

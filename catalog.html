@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Каталог — ZONE Sport</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.page-hero {
+  padding: 120px 48px 60px;
+  background: var(--gray);
+  position: relative; overflow: hidden;
+}
+.page-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(232,255,0,.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+.page-hero-inner { position: relative; z-index: 1; }
+.page-hero h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900; font-style: italic;
+  font-size: clamp(3.5rem, 10vw, 8rem);
+  text-transform: uppercase; line-height: .9;
+}
+.page-hero h1 span { color: var(--neon); }
+.page-hero p { color: var(--muted); margin-top: 16px; font-size: .9rem; letter-spacing: 1px; }
+
+/* ── FILTERS BAR ── */
+.catalog-layout { display: flex; gap: 0; }
+.sidebar {
+  width: 260px; flex-shrink: 0;
+  background: var(--gray);
+  border-right: 1px solid var(--gray2);
+  padding: 36px 28px;
+  position: sticky; top: 65px;
+  height: calc(100vh - 65px); overflow-y: auto;
+}
+.sidebar::-webkit-scrollbar { width: 3px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--gray3); }
+
+.sidebar-section { margin-bottom: 36px; }
+.sidebar-title {
+  font-size: .65rem; color: var(--neon);
+  letter-spacing: 4px; text-transform: uppercase;
+  margin-bottom: 16px; padding-bottom: 10px;
+  border-bottom: 1px solid var(--gray2);
+}
+
+.cat-filter {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px; margin-bottom: 3px;
+  background: transparent; border: 1px solid transparent;
+  color: var(--muted); cursor: pointer;
+  font-family: 'Barlow', sans-serif; font-size: .85rem;
+  text-align: left; width: 100%;
+  transition: all .2s;
+}
+.cat-filter:hover { color: var(--white); border-color: var(--gray3); }
+.cat-filter.active { background: var(--neon); color: var(--black); border-color: var(--neon); font-weight: 600; }
+.cat-filter .cnt {
+  font-size: .7rem; background: var(--gray3);
+  padding: 2px 7px; border-radius: 2px;
+}
+.cat-filter.active .cnt { background: rgba(0,0,0,.2); }
+
+.price-inputs { display: flex; gap: 8px; align-items: center; }
+.price-input {
+  flex: 1; background: var(--gray2); border: 1px solid var(--gray3);
+  color: var(--white); padding: 9px 10px;
+  font-family: 'Barlow', sans-serif; font-size: .85rem;
+  outline: none; transition: border-color .2s;
+}
+.price-input:focus { border-color: var(--neon); }
+.price-sep { color: var(--muted); font-size: .8rem; }
+
+.apply-btn {
+  width: 100%; margin-top: 10px;
+  background: var(--neon); color: var(--black); border: none;
+  padding: 10px; cursor: pointer;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  font-size: .85rem; letter-spacing: 2px; text-transform: uppercase;
+  transition: background .2s;
+}
+.apply-btn:hover { background: var(--white); }
+
+/* ── PRODUCTS AREA ── */
+.products-area { flex: 1; padding: 36px; min-width: 0; }
+
+.products-topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 28px; flex-wrap: wrap; gap: 12px;
+}
+.products-count { font-size: .8rem; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+.sort-select {
+  background: var(--gray2); border: 1px solid var(--gray3);
+  color: var(--white); padding: 9px 14px;
+  font-family: 'Barlow', sans-serif; font-size: .85rem;
+  outline: none; cursor: pointer;
+}
+.sort-select option { background: var(--gray2); }
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 3px;
+}
+
+.product-card {
+  background: var(--black); position: relative; overflow: hidden;
+  transition: transform .3s;
+}
+.product-card:hover { transform: translateY(-4px); }
+.product-img {
+  height: 250px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 6rem;
+  background: #ffffff;
+  position: relative;
+}
+.product-badge {
+  position: absolute; top: 12px; left: 12px;
+  font-size: .6rem; font-weight: 700; letter-spacing: 2px;
+  padding: 4px 10px; text-transform: uppercase;
+}
+.product-badge.sale { background: var(--red); color: #fff; }
+.product-badge.new  { background: var(--neon); color: var(--black); }
+.product-body { padding: 18px; }
+.product-sport { font-size: .63rem; color: var(--neon); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 5px; }
+.product-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 1.15rem;
+  text-transform: uppercase; letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+.product-desc { font-size: .78rem; color: var(--muted); line-height: 1.55; margin-bottom: 12px; }
+.product-price {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900; font-size: 1.4rem;
+  display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+}
+.product-price .old { font-size:.82rem; color:var(--muted); text-decoration:line-through; font-weight:400; }
+.product-actions { display: flex; gap: 8px; margin-top: 12px; }
+.btn-add {
+  flex: 1; background: var(--neon); color: var(--black); border: none;
+  padding: 11px; cursor: pointer;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  font-size: .85rem; letter-spacing: 2px; text-transform: uppercase;
+  transition: background .2s;
+}
+.btn-add:hover { background: var(--white); }
+.btn-wish {
+  width: 42px; background: var(--gray2); border: none;
+  color: var(--muted); cursor: pointer; font-size: .95rem; transition: all .2s;
+}
+.btn-wish:hover { background: var(--red); color: #fff; }
+
+.no-results {
+  grid-column: 1/-1; text-align: center; padding: 80px 20px;
+  color: var(--muted);
+}
+.no-results .icon { font-size: 4rem; display: block; margin-bottom: 16px; }
+.no-results p {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.3rem; letter-spacing: 3px; text-transform: uppercase;
+}
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(30px);
+  background: var(--gray2); color: var(--white); padding: 12px 28px;
+  font-size: .85rem; z-index: 9000;
+  border-left: 3px solid var(--neon);
+  opacity: 0; transition: all .3s; white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 900px) {
+  .page-hero { padding: 90px 20px 40px; }
+  .catalog-layout { flex-direction: column; }
+  .sidebar { width: 100%; position: static; height: auto; display: flex; flex-wrap: wrap; gap: 10px; padding: 20px; }
+  .sidebar-section { margin-bottom: 0; flex: 1; min-width: 200px; }
+  .products-area { padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+
+
+<nav>
+  <a href="index.html" class="logo">ZO<span>N</span>E</a>
+  <div class="nav-links">
+    <a href="index.html">Головна</a>
+    <a href="catalog.html" class="active">Каталог</a>
+    <a href="cart.html">Кошик</a>
+  </div>
+  <a href="cart.html" class="nav-cart">
+    🛒 Кошик <span class="badge cart-badge">0</span>
+  </a>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="section-tag">02 — Каталог</div>
+    <h1>Всі <span>товари</span></h1>
+    <p>21 позиція · Футбол, MMA, Сноуборд, Фітнес та інше</p>
+  </div>
+</div>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span>⚽ Футбол</span><span>🥊 MMA</span><span>🏂 Сноуборд</span><span>🏋️ Фітнес</span>
+    <span>🎾 Теніс</span><span>🏊 Плавання</span><span>🏃 Біг</span><span>🏆 Тільки найкраще</span>
+    <span>⚽ Футбол</span><span>🥊 MMA</span><span>🏂 Сноуборд</span><span>🏋️ Фітнес</span>
+    <span>🎾 Теніс</span><span>🏊 Плавання</span><span>🏃 Біг</span><span>🏆 Тільки найкраще</span>
+  </div>
+</div>
+
+<div class="catalog-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">Категорія</div>
+      <button class="cat-filter active" data-cat="all" onclick="setCat('all',this)">
+        Всі <span class="cnt">21</span>
+      </button>
+      <button class="cat-filter" data-cat="Футбол" onclick="setCat('Футбол',this)">
+        ⚽ Футбол <span class="cnt">4</span>
+      </button>
+      <button class="cat-filter" data-cat="MMA" onclick="setCat('MMA',this)">
+        🥊 MMA / Бокс <span class="cnt">4</span>
+      </button>
+      <button class="cat-filter" data-cat="Сноуборд" onclick="setCat('Сноуборд',this)">
+        🏂 Сноуборд <span class="cnt">3</span>
+      </button>
+      <button class="cat-filter" data-cat="Фітнес" onclick="setCat('Фітнес',this)">
+        🏋️ Фітнес <span class="cnt">4</span>
+      </button>
+      <button class="cat-filter" data-cat="Теніс" onclick="setCat('Теніс',this)">
+        🎾 Теніс <span class="cnt">2</span>
+      </button>
+      <button class="cat-filter" data-cat="Плавання" onclick="setCat('Плавання',this)">
+        🏊 Плавання <span class="cnt">2</span>
+      </button>
+      <button class="cat-filter" data-cat="Біг" onclick="setCat('Біг',this)">
+        🏃 Біг <span class="cnt">2</span>
+      </button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">Ціна (₴)</div>
+      <div class="price-inputs">
+        <input type="number" class="price-input" id="priceMin" placeholder="від" min="0">
+        <span class="price-sep">—</span>
+        <input type="number" class="price-input" id="priceMax" placeholder="до" min="0">
+      </div>
+      <button class="apply-btn" onclick="applyFilters()">Застосувати</button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">Акції</div>
+      <button class="cat-filter" data-badge="sale" onclick="setBadge('sale',this)">
+        🔥 Sale <span class="cnt">9</span>
+      </button>
+      <button class="cat-filter" data-badge="new" onclick="setBadge('new',this)">
+        ✨ Нове <span class="cnt">7</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- PRODUCTS -->
+  <div class="products-area">
+    <div class="products-topbar">
+      <span class="products-count" id="productsCount">21 товарів</span>
+      <select class="sort-select" id="sortSelect" onchange="applyFilters()">
+        <option value="default">За замовчуванням</option>
+        <option value="price-asc">Ціна: від низької</option>
+        <option value="price-desc">Ціна: від високої</option>
+        <option value="name">За назвою</option>
+      </select>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">ZO<span>N</span>E</a>
+      <p>Ваш спортивний магазин з найкращим обладнанням. Доставка по всій Україні.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Навігація</h4>
+      <a href="index.html">Головна</a>
+      <a href="catalog.html">Каталог</a>
+      <a href="cart.html">Кошик</a>
+    </div>
+    <div class="footer-col">
+      <h4>Категорії</h4>
+      <a href="catalog.html?cat=Футбол">Футбол</a>
+      <a href="catalog.html?cat=MMA">MMA / Бокс</a>
+      <a href="catalog.html?cat=Сноуборд">Сноуборд</a>
+      <a href="catalog.html?cat=Фітнес">Фітнес</a>
+    </div>
+    <div class="footer-col">
+      <h4>Контакти</h4>
+      <a href="#">📞 +38 (099) 000-00-00</a>
+      <a href="#">✉️ zone@shop.ua</a>
+      <a href="#">📍 Україна</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 ZONE Sport. Всі права захищені.</p>
+    <p>Розроблено з ❤️ в Україні</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+let currentCat = 'all';
+let currentBadge = null;
+
+function setCat(cat, btn) {
+  currentCat = cat;
+  currentBadge = null;
+  document.querySelectorAll('.cat-filter').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  applyFilters();
+}
+
+function setBadge(badge, btn) {
+  currentBadge = currentBadge === badge ? null : badge;
+  currentCat = 'all';
+  document.querySelectorAll('.cat-filter').forEach(b => b.classList.remove('active'));
+  if (currentBadge) btn.classList.add('active');
+  applyFilters();
+}
+
+function applyFilters() {
+  const minP = parseFloat(document.getElementById('priceMin').value) || 0;
+  const maxP = parseFloat(document.getElementById('priceMax').value) || Infinity;
+  const sort = document.getElementById('sortSelect').value;
+
+  let list = [...PRODUCTS];
+  if (currentCat !== 'all') list = list.filter(p => p.sport === currentCat);
+  if (currentBadge) list = list.filter(p => p.badge === currentBadge);
+  list = list.filter(p => p.price >= minP && p.price <= maxP);
+
+  if (sort === 'price-asc')  list.sort((a,b) => a.price - b.price);
+  if (sort === 'price-desc') list.sort((a,b) => b.price - a.price);
+  if (sort === 'name')       list.sort((a,b) => a.name.localeCompare(b.name));
+
+  renderGrid(list);
+}
+
+function renderGrid(list) {
+  const grid = document.getElementById('productsGrid');
+  document.getElementById('productsCount').textContent = `${list.length} товарів`;
+
+  if (!list.length) {
+    grid.innerHTML = '<div class="no-results"><span class="icon">🔍</span><p>Нічого не знайдено</p></div>';
+    return;
+  }
+
+  grid.innerHTML = list.map(p => productCardHTML(p)).join('');
+}
+
+// Handle URL param ?cat=...
+const urlCat = new URLSearchParams(location.search).get('cat');
+if (urlCat) {
+  currentCat = urlCat;
+  document.querySelectorAll('.cat-filter').forEach(b => {
+    b.classList.toggle('active', b.dataset.cat === urlCat);
+  });
+}
+
+applyFilters();
+</script>
+</body>
+</html>
